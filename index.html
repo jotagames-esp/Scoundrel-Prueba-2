@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#261c14">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Scoundrel: Pergamino</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <section id="screen-menu" class="screen active">
+      <div class="title-hero">
+        <h1>SCOUNDREL</h1>
+        <p>Edición Pergamino • Clásico</p>
+      </div>
+      <button id="btn-new" class="btn btn-primary">Nueva partida</button>
+      <button id="btn-continue" class="btn" disabled>Continuar partida</button>
+      <button data-nav="stats" class="btn">Estadísticas</button>
+      <button data-nav="help" class="btn">Reglas rápidas</button>
+    </section>
+
+    <section id="screen-game" class="screen">
+      <div class="topbar">
+        <button data-nav="menu" class="btn btn-sm">Menú</button>
+        <strong>Habitación <span id="hud-room">1</span></strong>
+        <button id="btn-flee" class="btn btn-sm">Huir</button>
+      </div>
+      <div class="hud-grid">
+        <div class="hud-box"><div class="hud-label">Vida</div><div id="hud-hp" class="hud-val">20/20</div></div>
+        <div class="hud-box"><div class="hud-label">Mazo</div><div id="hud-deck" class="hud-val">40</div></div>
+        <div class="hud-box"><div class="hud-label">Resueltas</div><div id="hud-resolved" class="hud-val">0/3</div></div>
+      </div>
+      <div id="weapon-status" class="weapon-bar">Sin arma equipada</div>
+      <div id="room-grid" class="room-grid"></div>
+      <div id="game-log" class="log-box"></div>
+    </section>
+
+    <section id="screen-stats" class="screen">
+      <div class="topbar"><button data-nav="menu" class="btn btn-sm">Volver</button><strong>Estadísticas</strong><span></span></div>
+      <div id="stats-content" class="stat-list"></div>
+    </section>
+
+    <section id="screen-help" class="screen">
+      <div class="topbar"><button data-nav="menu" class="btn btn-sm">Volver</button><strong>Reglas</strong><span></span></div>
+      <div class="stat-list">
+        <div class="stat-row"><span>♥ Corazones (2–10)</span><strong>Curación (1/hab., máx 20 PV)</strong></div>
+        <div class="stat-row"><span>♦ Diamantes (2–10)</span><strong>Arma (sustituye la anterior)</strong></div>
+        <div class="stat-row"><span>♣ ♠ (2–A)</span><strong>Monstruos (J=11, Q=12, K=13, A=14)</strong></div>
+        <div class="stat-row"><span>Habitación</span><strong>Resuelve 3 de 4; 1 pasa a la siguiente</strong></div>
+        <div class="stat-row"><span>Huir</span><strong>No 2 habitaciones seguidas</strong></div>
+        <div class="stat-row"><span>Arma</span><strong>Opcional; solo vs ≤ último derrotado</strong></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="combat-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="combat-title">
+      <div class="modal-head">
+        <strong id="combat-title">Combate</strong>
+        <button id="combat-cancel" type="button" class="btn btn-sm">Cancelar</button>
+      </div>
+      <p id="combat-summary" class="modal-summary"></p>
+      <div class="modal-actions">
+        <button id="combat-use-weapon" type="button" class="btn btn-primary">
+          <span id="combat-weapon-label">Combatir con arma</span>
+          <small id="combat-weapon-reason" class="btn-reason"></small>
+        </button>
+        <button id="combat-barehand" type="button" class="btn">
+          <span id="combat-barehand-label">Combatir sin arma</span>
+          <small id="combat-barehand-reason" class="btn-reason"></small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/cards-data.js"></script>
+  <script src="./js/illustrations.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
