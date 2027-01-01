@@ -1,0 +1,56 @@
+(function (global) {
+  'use strict';
+  const SUITS = {
+    hearts:   { id: 'hearts',   name: 'Corazones', symbol: '♥', type: 'potion',  colorHex: '#9e2a2b' },
+    diamonds: { id: 'diamonds', name: 'Diamantes', symbol: '♦', type: 'weapon',  colorHex: '#a67c2e' },
+    clubs:    { id: 'clubs',    name: 'Tréboles',  symbol: '♣', type: 'monster', colorHex: '#265934' },
+    spades:   { id: 'spades',   name: 'Picas',     symbol: '♠', type: 'monster', colorHex: '#4f2c6b' }
+  };
+  const CARD_CATALOG = [
+    { id:'H2',  suit:'hearts', rank:'2',  value:2,  type:'potion', name:'Vendas Limpias',    artKey:'bandages' },
+    { id:'H3',  suit:'hearts', rank:'3',  value:3,  type:'potion', name:'Raíz Medicinal',    artKey:'root' },
+    { id:'H4',  suit:'hearts', rank:'4',  value:4,  type:'potion', name:'Setas del Bosque',  artKey:'mushrooms' },
+    { id:'H5',  suit:'hearts', rank:'5',  value:5,  type:'potion', name:'Ungüento Verde',    artKey:'salve' },
+    { id:'H6',  suit:'hearts', rank:'6',  value:6,  type:'potion', name:'Preparado Herbal',  artKey:'tincture' },
+    { id:'H7',  suit:'hearts', rank:'7',  value:7,  type:'potion', name:'Poción Carmesí',    artKey:'potion' },
+    { id:'H8',  suit:'hearts', rank:'8',  value:8,  type:'potion', name:'Agua Mágica',       artKey:'magic_water' },
+    { id:'H9',  suit:'hearts', rank:'9',  value:9,  type:'potion', name:'Fuente Curativa',   artKey:'fountain' },
+    { id:'H10', suit:'hearts', rank:'10', value:10, type:'potion', name:'Elixir Sagrado',    artKey:'healer_elixir' },
+    { id:'D2',  suit:'diamonds', rank:'2',  value:2,  type:'weapon', name:'Daga Oxidada',      artKey:'dagger' },
+    { id:'D3',  suit:'diamonds', rank:'3',  value:3,  type:'weapon', name:'Cuchillo de Caza',  artKey:'knife' },
+    { id:'D4',  suit:'diamonds', rank:'4',  value:4,  type:'weapon', name:'Espada Corta',      artKey:'short_sword' },
+    { id:'D5',  suit:'diamonds', rank:'5',  value:5,  type:'weapon', name:'Broquel y Hoja',    artKey:'sword_shield' },
+    { id:'D6',  suit:'diamonds', rank:'6',  value:6,  type:'weapon', name:'Hacha de Leñador',  artKey:'axe' },
+    { id:'D7',  suit:'diamonds', rank:'7',  value:7,  type:'weapon', name:'Alabarda Real',     artKey:'halberd' },
+    { id:'D8',  suit:'diamonds', rank:'8',  value:8,  type:'weapon', name:'Martillo de Guerra',artKey:'warhammer' },
+    { id:'D9',  suit:'diamonds', rank:'9',  value:9,  type:'weapon', name:'Mandoble Antiguo',  artKey:'greatsword' },
+    { id:'D10', suit:'diamonds', rank:'10', value:10, type:'weapon', name:'Hoja Legendaria',   artKey:'legendary_blade' },
+    { id:'C2',  suit:'clubs', rank:'2',  value:2,  type:'monster', name:'Rata de Cripta',    artKey:'rat' },
+    { id:'C3',  suit:'clubs', rank:'3',  value:3,  type:'monster', name:'Murciélago Sombrío',artKey:'bat' },
+    { id:'C4',  suit:'clubs', rank:'4',  value:4,  type:'monster', name:'Araña Tejedora',    artKey:'spider' },
+    { id:'C5',  suit:'clubs', rank:'5',  value:5,  type:'monster', name:'Lobo Hambriento',   artKey:'wolf' },
+    { id:'C6',  suit:'clubs', rank:'6',  value:6,  type:'monster', name:'Espectro Errante',  artKey:'wraith' },
+    { id:'C7',  suit:'clubs', rank:'7',  value:7,  type:'monster', name:'Jabalí de Hierro',  artKey:'boar' },
+    { id:'C8',  suit:'clubs', rank:'8',  value:8,  type:'monster', name:'Troll de Fango',    artKey:'troll' },
+    { id:'C9',  suit:'clubs', rank:'9',  value:9,  type:'monster', name:'Basilisco Pétreo',  artKey:'basilisk' },
+    { id:'C10', suit:'clubs', rank:'10', value:10, type:'monster', name:'Gólem de Musgo',    artKey:'golem' },
+    { id:'C11', suit:'clubs', rank:'J',  value:11, type:'monster', name:'Mantícora Salvaje', artKey:'manticore' },
+    { id:'C12', suit:'clubs', rank:'Q',  value:12, type:'monster', name:'Quimera Tricéfala', artKey:'chimera' },
+    { id:'C13', suit:'clubs', rank:'K',  value:13, type:'monster', name:'Behemoth Ancestral',artKey:'behemoth' },
+    { id:'C14', suit:'clubs', rank:'A',  value:14, type:'monster', name:'Dragón de Ceniza',  artKey:'dragon' },
+    { id:'S2',  suit:'spades', rank:'2',  value:2,  type:'monster', name:'Ratero Callejero',  artKey:'pickpocket' },
+    { id:'S3',  suit:'spades', rank:'3',  value:3,  type:'monster', name:'Bandido Errante',   artKey:'bandit' },
+    { id:'S4',  suit:'spades', rank:'4',  value:4,  type:'monster', name:'Ladrón Encapuchado',artKey:'rogue' },
+    { id:'S5',  suit:'spades', rank:'5',  value:5,  type:'monster', name:'Tres Magos',        artKey:'three_mages' },
+    { id:'S6',  suit:'spades', rank:'6',  value:6,  type:'monster', name:'Guardia Corrupto',  artKey:'guard' },
+    { id:'S7',  suit:'spades', rank:'7',  value:7,  type:'monster', name:'Grupo de Asesinos', artKey:'assassins' },
+    { id:'S8',  suit:'spades', rank:'8',  value:8,  type:'monster', name:'Verdugo de Hierro', artKey:'executioner' },
+    { id:'S9',  suit:'spades', rank:'9',  value:9,  type:'monster', name:'Caballero Negro',   artKey:'black_knight' },
+    { id:'S10', suit:'spades', rank:'10', value:10, type:'monster', name:'Nigromante',        artKey:'necromancer' },
+    { id:'S11', suit:'spades', rank:'J',  value:11, type:'monster', name:'Capitán Mercenario',artKey:'captain' },
+    { id:'S12', suit:'spades', rank:'Q',  value:12, type:'monster', name:'Archimaga Oscura',  artKey:'archmage' },
+    { id:'S13', suit:'spades', rank:'K',  value:13, type:'monster', name:'Señor de la Guerra',artKey:'warlord' },
+    { id:'S14', suit:'spades', rank:'A',  value:14, type:'monster', name:'El Gran Inquisidor',artKey:'overlord' }
+  ];
+  global.ScoundrelData = { SUITS, CARD_CATALOG, getCardById: (id) => CARD_CATALOG.find(c => c.id === id) || null };
+})(window);
